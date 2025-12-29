@@ -1,0 +1,288 @@
+/**
+ * Email Feedback Assistant - Content Styles
+ * Styles for injected UI elements in Gmail
+ */
+
+/* Feedback Button */
+.email-feedback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  margin: 8px 0;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+}
+
+.email-feedback-btn:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.email-feedback-btn:active {
+  transform: translateY(0);
+}
+
+.email-feedback-btn.analyzing {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+.email-feedback-btn svg {
+  flex-shrink: 0;
+}
+
+.email-feedback-btn .spinner {
+  animation: spin 1s linear infinite;
+}
+
+.email-feedback-btn-container {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Feedback Panel */
+.email-feedback-panel {
+  position: fixed;
+  width: 380px;
+  max-height: 80vh;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10000;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Panel Header */
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.feedback-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.feedback-header .close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.feedback-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Loading State */
+.feedback-loading {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 16px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.feedback-loading p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Error State */
+.feedback-error {
+  padding: 20px;
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  margin: 16px;
+  border-radius: 8px;
+}
+
+.feedback-error p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+/* Feedback Content */
+.feedback-content {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.feedback-content h3 {
+  color: #6366f1;
+  font-size: 16px;
+  margin: 20px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.feedback-content h3:first-child {
+  margin-top: 0;
+}
+
+.feedback-content h4 {
+  color: #4f46e5;
+  font-size: 14px;
+  margin: 16px 0 8px 0;
+}
+
+.feedback-content p {
+  margin: 0 0 12px 0;
+}
+
+.feedback-content ul {
+  margin: 8px 0 16px 0;
+  padding-left: 20px;
+}
+
+.feedback-content li {
+  margin-bottom: 8px;
+}
+
+.feedback-content strong {
+  color: #1f2937;
+}
+
+/* Feedback Footer */
+.feedback-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.feedback-footer .refresh-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.feedback-footer .refresh-btn:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+/* Scrollbar Styling */
+.feedback-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.feedback-content::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.feedback-content::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.feedback-content::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .email-feedback-panel {
+    background: #1f2937;
+    color: #f3f4f6;
+  }
+
+  .feedback-content {
+    color: #e5e7eb;
+  }
+
+  .feedback-content h3 {
+    border-bottom-color: #374151;
+  }
+
+  .feedback-content strong {
+    color: #f9fafb;
+  }
+
+  .feedback-footer {
+    background: #111827;
+    border-top-color: #374151;
+  }
+
+  .feedback-footer .refresh-btn {
+    background: #374151;
+    color: #f3f4f6;
+    border-color: #4b5563;
+  }
+
+  .feedback-footer .refresh-btn:hover {
+    background: #4b5563;
+  }
+
+  .feedback-error {
+    background: #450a0a;
+  }
+
+  .feedback-error p {
+    color: #fca5a5;
+  }
+}
